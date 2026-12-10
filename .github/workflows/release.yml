@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-sign-pc]
+        os: [ubuntu-latest, macos-latest, windows-sign-qualcomm]
         include:
           - os: macos-latest
             publish-flags: --arch=x64,arm64
@@ -69,7 +69,7 @@ jobs:
       # SEE: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#using-a-specific-shell
       shell: bash
       env: 
-        WINDOWS_BUILD_CERTIFICATE_BASE64: ${{ secrets.SIGNING_CERTIFICATE_BASE64_WINDOWS }}      
+        WINDOWS_BUILD_CERTIFICATE_BASE64: ${{ secrets.SIGNING_CERTIFICATE_BASE64_WINDOWS_Q }}      
         WINDOWS_CERTIFICATE_FILE: ${{ runner.temp }}/signing_certificate.cer
       run: |
         if [ -n "$WINDOWS_BUILD_CERTIFICATE_BASE64" ]; then
@@ -86,8 +86,8 @@ jobs:
         APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
         APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         WINDOWS_CERTIFICATE_FILE: ${{ runner.temp }}/signing_certificate.cer
-        WINDOWS_CERTIFICATE_PASSWORD: '${{ secrets.SIGNING_CERTIFICATE_PASSWORD_WINDOWS }}'
-        WINDOWS_CERTIFICATE_CONTAINER: '${{ secrets.SIGNING_CERTIFICATE_CONTAINER_WINDOWS }}'
+        WINDOWS_CERTIFICATE_PASSWORD: '${{ secrets.SIGNING_CERTIFICATE_PASSWORD_WINDOWS_Q }}'
+        WINDOWS_CERTIFICATE_CONTAINER: '${{ secrets.SIGNING_CERTIFICATE_CONTAINER_WINDOWS_Q }}'
 
       shell: bash
       run: npm run publish -- ${{ matrix.publish-flags }}
